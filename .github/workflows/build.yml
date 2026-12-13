@@ -1,0 +1,14 @@
+name: Compilar app
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar para simulador
+        run: |
+          xcodebuild -project Inventario_Bodega/Inventario_Bodega.xcodeproj \
+            -scheme Inventario_Bodega \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build
