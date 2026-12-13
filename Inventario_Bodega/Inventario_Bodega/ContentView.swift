@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var sesionIniciada = false
+    @State private var sesionIniciada = ProcessInfo.processInfo.arguments.contains("-demo")
 
     var body: some View {
         Group {
