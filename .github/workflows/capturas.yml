@@ -1,0 +1,37 @@
+name: Capturas
+on: [push, workflow_dispatch]
+
+jobs:
+  capturas:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        run: |
+          xcodebuild -project Inventario_Bodega/Inventario_Bodega.xcodeproj \
+            -scheme Inventario_Bodega \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Tomar capturas
+        run: |
+          DEV=$(xcrun simctl list devices available | grep -m1 "iPhone" | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}')
+          xcrun simctl boot $DEV
+          xcrun simctl bootstatus $DEV -b
+          xcrun simctl install $DEV build/Build/Products/Debug-iphonesimulator/Inventario_Bodega.app
+          mkdir capturas
+          ID=com.cibertec.Inventario-Bodega
+          xcrun simctl launch $DEV $ID; sleep 6
+          xcrun simctl io $DEV screenshot capturas/1-login.png
+          xcrun simctl terminate $DEV $ID
+          xcrun simctl launch $DEV $ID -demo; sleep 6
+          xcrun simctl io $DEV screenshot capturas/2-categorias.png
+          xcrun simctl terminate $DEV $ID
+          xcrun simctl launch $DEV $ID -demo -productos; sleep 6
+          xcrun simctl io $DEV screenshot capturas/3-productos.png
+          xcrun simctl terminate $DEV $ID
+          xcrun simctl launch $DEV $ID -demo -formulario; sleep 6
+          xcrun simctl io $DEV screenshot capturas/4-formulario.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: capturas
