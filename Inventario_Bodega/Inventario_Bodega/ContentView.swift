@@ -1,24 +1,21 @@
-//
-//  ContentView.swift
-//  Inventario_Bodega
-//
-//  Created by XCODE on 10/12/26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    @State private var sesionIniciada = false
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        Group {
+            if sesionIniciada {
+                CategoriasView { sesionIniciada = false }
+            } else {
+                LoginView { sesionIniciada = true }
+            }
         }
-        .padding()
+        .tint(Color.verdeBodega)
     }
 }
 
 #Preview {
     ContentView()
+        .environment(InventarioViewModel(repo: MockRepository()))
 }

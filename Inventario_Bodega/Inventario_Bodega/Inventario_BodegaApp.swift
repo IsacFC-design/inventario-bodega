@@ -1,17 +1,14 @@
-//
-//  Inventario_BodegaApp.swift
-//  Inventario_Bodega
-//
-//  Created by XCODE on 10/12/26.
-//
-
 import SwiftUI
 
 @main
 struct Inventario_BodegaApp: App {
+
+    @State private var inventario = InventarioViewModel(repo: LocalRepository())
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(inventario)
         }
     }
 }
