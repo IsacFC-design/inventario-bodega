@@ -12,7 +12,7 @@ struct CategoriasView: View {
     }()
     
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 VStack(spacing: 12) {
                     HStack(spacing: 12) {
