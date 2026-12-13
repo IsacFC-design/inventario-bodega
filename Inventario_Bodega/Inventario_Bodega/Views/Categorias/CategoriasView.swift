@@ -4,6 +4,13 @@ struct CategoriasView: View {
     @Environment(InventarioViewModel.self) private var inventario
     var cerrarSesion: () -> Void
 
+    @State private var path: [Ruta] = {
+        let args = ProcessInfo.processInfo.arguments
+        if args.contains("-formulario") { return [.productos(.bebidas), .formulario(nil)] }
+        if args.contains("-productos") { return [.productos(.bebidas)] }
+        return []
+    }()
+    
     var body: some View {
         NavigationStack {
             ScrollView {
